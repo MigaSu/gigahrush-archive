@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Архив отряда · Гигахрущёвка — Чёрная ветка</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="atmosphere-vignette" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Mobile topbar -->
+    <header class="mobile-bar">
+      <button id="menuToggle" class="menu-btn" type="button" aria-label="Открыть меню">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="mobile-title">
+        <span class="mono-code">ДЕЛО № 014-ОПД</span>
+        <strong>Архив отряда</strong>
+      </div>
+    </header>
+
+    <!-- Left archival navigation rail -->
+    <aside id="sidebar" class="sidebar" aria-label="Разделы архива">
+      <div class="sidebar-head">
+        <div class="agency-line">СПЕЦКОМИТЕТ · ДСП</div>
+        <h1 class="site-title">ГИГАХРУЩЁВКА</h1>
+        <div class="site-subtitle">Архив отряда особого назначения</div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item is-active" data-section="overview" type="button">
+          <span class="nav-index">01</span>
+          <span class="nav-label">Сводка дела</span>
+        </button>
+        <button class="nav-item" data-section="dossiers" type="button">
+          <span class="nav-index">02</span>
+          <span class="nav-label">Личные дела</span>
+          <span class="nav-meta">6</span>
+        </button>
+        <button class="nav-item" data-section="chronicles" type="button">
+          <span class="nav-index">03</span>
+          <span class="nav-label">Хроника сессий</span>
+          <span class="nav-meta">3</span>
+        </button>
+        <button class="nav-item" data-section="evidence" type="button">
+          <span class="nav-index">04</span>
+          <span class="nav-label">Архив улик</span>
+          <span class="nav-meta">8</span>
+        </button>
+        <button class="nav-item" data-section="transcripts" type="button">
+          <span class="nav-index">05</span>
+          <span class="nav-label">Транскрибации</span>
+          <span class="nav-meta">3</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-status">
+        <div class="status-row">
+          <span class="status-k">Дата в игре</span>
+          <span class="status-v">1 декабря</span>
+        </div>
+        <div class="status-row">
+          <span class="status-k">Рубеж</span>
+          <span class="status-v">Чёрная ветка · 0,8 км</span>
+        </div>
+        <div class="status-row">
+          <span class="status-k">Связь с верхом</span>
+          <span class="status-v status-warn">На границе (до 1 км)</span>
+        </div>
+        <div class="status-row">
+          <span class="status-k">Последняя запись</span>
+          <span class="status-v">Сессия 3 (13.12.2026)</span>
+        </div>
+      </div>
+
+      <div class="sidebar-foot">
+        Материалы очищены от закрытых сведений.<br>
+        Только факты, известные отряду.
+      </div>
+    </aside>
+
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <!-- Main content area -->
+    <main id="mainContent" class="main-content" tabindex="-1">
+      <!-- Rendered dynamically by app.js -->
+    </main>
+  </div>
+
+  <!-- Core data bundles (work identically on file:// and GitHub Pages) -->
+  <script src="data/dossiers.js"></script>
+  <script src="data/chronicles.js"></script>
+  <script src="data/evidence.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
