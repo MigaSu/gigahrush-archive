@@ -4,6 +4,8 @@
     dossierId: "sofia",
     chronicleId: "s03",
     evidenceId: "case-014",
+    catalogTab: "people",
+    rumorFilter: "all",
     transcriptId: "t03",
     transcriptSearch: "",
     transcriptSpeaker: "ALL",
@@ -464,7 +466,108 @@
   }
 
   /* =========================================================
-     5. FULL TRANSCRIPTS VIEWER (lazy-loaded JS bundles)
+     5. CATALOG (NPCs & CREATURES)
+  ========================================================= */
+  function renderCatalog() {
+    const cat = window.CAMPAIGN_CATALOG || { people: [], creatures: [] };
+    const isPeople = state.catalogTab === "people";
+    const list = isPeople ? cat.people : cat.creatures;
+
+    mainEl.innerHTML = `
+      <header class="page-header">
+        <div class="page-kicker">Раздел 05 · Учёт встреченных лиц и угроз</div>
+        <h2 class="page-title">Картотека</h2>
+        <p class="page-lead">Люди, существа и аномалии, с которыми отряд уже сталкивался или о которых узнал из документов.</p>
+      </header>
+
+      <div class="folder-tabs">
+        <button class="folder-tab ${isPeople ? "is-active" : ""}" data-cat="people" type="button">
+          Встреченные люди (${cat.people.length})
+        </button>
+        <button class="folder-tab ${!isPeople ? "is-active" : ""}" data-cat="creatures" type="button">
+          Твари и аномалии (${cat.creatures.length})
+        </button>
+      </div>
+
+      <div class="catalog-grid">
+        ${list.map((item) => `
+          <article class="catalog-card ${item.portrait ? "has-portrait" : ""}">
+            ${item.portrait ? `
+              <div class="catalog-thumb">
+                <img src="${esc(item.portrait)}" alt="${esc(item.name)}">
+              </div>
+            ` : ""}
+            <div class="catalog-body">
+              <div class="catalog-top-row">
+                <span class="ev-code">${esc(item.code)}</span>
+                <span class="catalog-status ${!isPeople ? "is-danger" : ""}">${esc(isPeople ? item.status : item.danger)}</span>
+              </div>
+              <h3 class="catalog-name">${esc(item.name)}</h3>
+              ${item.role ? `<div class="catalog-role">${esc(item.role)}</div>` : ""}
+              <p class="catalog-desc">${esc(item.desc)}</p>
+              <div class="catalog-seen">Первое упоминание / встреча: ${esc(item.firstSeen)}</div>
+            </div>
+          </article>
+        `).join("")}
+      </div>
+    `;
+
+    mainEl.querySelectorAll("[data-cat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.catalogTab = btn.dataset.cat;
+        renderCatalog();
+      });
+    });
+  }
+
+  /* =========================================================
+     6. RUMORS & TALES
+  ========================================================= */
+  function renderRumors() {
+    const all = window.CAMPAIGN_RUMORS || [];
+    const filtered = all.filter((r) => {
+      if (state.rumorFilter === "all") return true;
+      if (state.rumorFilter === "confirmed") return r.status === "confirmed" || r.status === "partial";
+      return r.status === "unverified";
+    });
+
+    mainEl.innerHTML = `
+      <header class="page-header">
+        <div class="page-kicker">Раздел 06 · Непроверенные сведения и фольклор</div>
+        <h2 class="page-title">Байки и слухи</h2>
+        <p class="page-lead">Разговоры на постах, байки из детства и пересказы со слов местных. Статус обновляется только после личной проверки отрядом.</p>
+      </header>
+
+      <div class="folder-tabs">
+        <button class="folder-tab ${state.rumorFilter === "all" ? "is-active" : ""}" data-rf="all" type="button">Все (${all.length})</button>
+        <button class="folder-tab ${state.rumorFilter === "confirmed" ? "is-active" : ""}" data-rf="confirmed" type="button">Подтверждённые</button>
+        <button class="folder-tab ${state.rumorFilter === "unverified" ? "is-active" : ""}" data-rf="unverified" type="button">Не проверено</button>
+      </div>
+
+      <div class="rumors-list">
+        ${filtered.map((r) => `
+          <article class="rumor-card is-${esc(r.status)}">
+            <div class="rumor-head">
+              <h3 class="rumor-title">${esc(r.title)}</h3>
+              <span class="rumor-badge is-${esc(r.status)}">${esc(r.statusLabel)}</span>
+            </div>
+            <p class="rumor-text">${esc(r.text)}</p>
+            <div class="rumor-source">Источник: ${esc(r.source)}</div>
+          </article>
+        `).join("")}
+      </div>
+    `;
+
+    mainEl.querySelectorAll("[data-rf]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.rumorFilter = btn.dataset.rf;
+        renderRumors();
+      });
+    });
+  }
+
+  /* =========================================================
+     7. FULL TRANSCRIPTS VIEWER (lazy-loaded JS bundles)
   ========================================================= */
   function loadTranscript(id, callback) {
     if (transcriptCache[id]) {
@@ -614,6 +717,8 @@
     else if (state.section === "dossiers") renderDossiers();
     else if (state.section === "chronicles") renderChronicles();
     else if (state.section === "evidence") renderEvidence();
+    else if (state.section === "catalog") renderCatalog();
+    else if (state.section === "rumors") renderRumors();
     else if (state.section === "transcripts") renderTranscripts();
   }
 
