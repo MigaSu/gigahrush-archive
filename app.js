@@ -6,6 +6,8 @@
     evidenceId: "case-014",
     catalogTab: "people",
     rumorFilter: "all",
+    quoteSession: "all",
+    quoteCategory: "all",
     transcriptId: "t03",
     transcriptSearch: "",
     transcriptSpeaker: "ALL",
@@ -567,7 +569,84 @@
   }
 
   /* =========================================================
-     7. FULL TRANSCRIPTS VIEWER (lazy-loaded JS bundles)
+     7. QUOTES (ЦИТАТНИК)
+  ========================================================= */
+  function renderQuotes() {
+    const all = window.CAMPAIGN_QUOTES || [];
+    const filtered = all.filter((q) => {
+      if (state.quoteSession !== "all" && q.session !== state.quoteSession) return false;
+      if (state.quoteCategory !== "all" && q.category !== state.quoteCategory) return false;
+      return true;
+    });
+
+    const sessions = [
+      { id: "all", label: "Все сессии" },
+      { id: "s03", label: "Сессия 3" },
+      { id: "s02", label: "Сессия 2" },
+      { id: "s01", label: "Сессия 1" }
+    ];
+
+    const cats = [
+      { id: "all", label: "Все" },
+      { id: "funny", label: "Смешное и абсурд" },
+      { id: "drama", label: "Пафос и драма" },
+      { id: "character", label: "Характер" },
+      { id: "horror", label: "Жуть" }
+    ];
+
+    mainEl.innerHTML = `
+      <header class="page-header">
+        <div class="page-kicker">Раздел 07 · Золотой фонд эфира</div>
+        <h2 class="page-title">Цитатник</h2>
+        <p class="page-lead">Реальные реплики из игровых сессий — смешные, пафосные, характерные и жуткие. Пополняется после каждой игры.</p>
+      </header>
+
+      <div class="folder-tabs">
+        ${sessions.map((s) => `
+          <button class="folder-tab ${state.quoteSession === s.id ? "is-active" : ""}" data-qs="${s.id}" type="button">${esc(s.label)}</button>
+        `).join("")}
+      </div>
+
+      <div class="speaker-chips">
+        ${cats.map((c) => `
+          <button class="chip ${state.quoteCategory === c.id ? "is-active" : ""}" data-qc="${c.id}" type="button">${esc(c.label)}</button>
+        `).join("")}
+      </div>
+
+      <div class="quotes-grid">
+        ${filtered.length ? filtered.map((q) => `
+          <article class="quote-card is-cat-${esc(q.category)}">
+            <div class="quote-meta-top">
+              <span class="ev-code">${esc(q.sessionLabel)}</span>
+              <span class="quote-tag is-cat-${esc(q.category)}">${esc(q.categoryLabel)}</span>
+            </div>
+            <blockquote class="quote-text">${esc(q.text).replace(/\n/g, "<br>")}</blockquote>
+            <div class="quote-footer">
+              <strong class="quote-speaker">— ${esc(q.speaker)}</strong>
+              <span class="quote-context">${esc(q.context)}</span>
+            </div>
+          </article>
+        `).join("") : `<div class="loading-state">Нет цитат под выбранный фильтр.</div>`}
+      </div>
+    `;
+
+    mainEl.querySelectorAll("[data-qs]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.quoteSession = btn.dataset.qs;
+        renderQuotes();
+      });
+    });
+
+    mainEl.querySelectorAll("[data-qc]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.quoteCategory = btn.dataset.qc;
+        renderQuotes();
+      });
+    });
+  }
+
+  /* =========================================================
+     8. FULL TRANSCRIPTS VIEWER (lazy-loaded JS bundles)
   ========================================================= */
   function loadTranscript(id, callback) {
     if (transcriptCache[id]) {
@@ -719,6 +798,7 @@
     else if (state.section === "evidence") renderEvidence();
     else if (state.section === "catalog") renderCatalog();
     else if (state.section === "rumors") renderRumors();
+    else if (state.section === "quotes") renderQuotes();
     else if (state.section === "transcripts") renderTranscripts();
   }
 

@@ -1326,6 +1326,77 @@ body {
   color: var(--text-dim);
 }
 
+/* Quotes (Цитатник) */
+.quotes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+}
+
+.quote-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--border-strong);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.quote-card.is-cat-funny { border-left-color: var(--accent-ochre); }
+.quote-card.is-cat-drama { border-left-color: #6b875e; }
+.quote-card.is-cat-character { border-left-color: #6c7a89; }
+.quote-card.is-cat-horror { border-left-color: var(--accent-rust); }
+
+.quote-meta-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.quote-tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 2px 7px;
+  border: 1px solid var(--border-strong);
+  color: var(--text-muted);
+}
+
+.quote-tag.is-cat-funny { color: #d8c08e; border-color: rgba(156, 134, 91, 0.55); }
+.quote-tag.is-cat-drama { color: #a9c79b; border-color: rgba(107, 135, 94, 0.55); }
+.quote-tag.is-cat-horror { color: #df8b88; border-color: rgba(155, 43, 39, 0.6); }
+
+.quote-text {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 16.5px;
+  line-height: 1.62;
+  color: var(--text-bright);
+}
+
+.quote-footer {
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.quote-speaker {
+  font-size: 13.5px;
+  color: var(--accent-ochre);
+}
+
+.quote-context {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
 /* =========================================================
    RARE HAUNTING EASTER EGGS (noticeable, atmospheric, non-blocking)
 ========================================================= */
